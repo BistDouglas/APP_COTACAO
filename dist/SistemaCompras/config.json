@@ -1,0 +1,46 @@
+{
+    "pasta_entrada": "dados_entrada",
+    "filial_ativa": 1,
+    "mes_ativo": "K-NOV",
+    "percentual_regra_sugestao": 0.6,
+    "meses_media_sugestao": 6,
+    "meses_estoque": 12,
+    "backup_manter": 5,
+    "dias_pedido_pendente": 11,
+    "filiais": {
+        "1": {
+            "sigla": "MJZ",
+            "nome": "COMERCIAL DE ALIMENTOS MJZ",
+            "cnpj": "08.291.058/0001-43"
+        },
+        "2": {
+            "sigla": "SZ",
+            "nome": "SUPERMERCADO SZ",
+            "cnpj": "31.688.444/0001-95"
+        }
+    },
+    "email": {
+        "usuario": "bistecao.compras.ceilandia@gmail.com",
+        "senha_app": "tkuchpzuvgmolcuf"
+    },
+    "emails_fornecedores": {
+        "53": "adaljisopereira@gmail.com",
+        "139": "hailtonbispo1@gmail.com",
+        "1": "gilberto.miranda478@gmail.com",
+        "629": "gy-anna@hotmail.com",
+        "695": "kelen.superadega@gmail.com",
+        "525": "robertorsilva@yahoo.com.br",
+        "694": "nagila.meneses@gmail.com",
+        "82": "clebermacedoqueiroz@gmail.com",
+        "1305": "gringer.ferreirajc@gmail.com",
+        "8": "gilbertomaia02@hotmail.com",
+        "4": "abmmatos@gmail.com",
+        "47": "odairrodrigues1010@gmail.com",
+        "1130": "filipe.rca@gmail.com",
+        "158": "martinsdelima2011@gmail.com",
+        "243": "jdanieltrader22@gmail.com",
+        "75": "gabyshimith@gmail.com",
+        "820": "edson.afonseca501@gmail.com",
+        "68": "cleber-rodrigues07@hotmail.com"
+    }
+}
