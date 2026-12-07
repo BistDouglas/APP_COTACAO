@@ -42,5 +42,11 @@
         "75": "gabyshimith@gmail.com",
         "820": "edson.afonseca501@gmail.com",
         "68": "cleber-rodrigues07@hotmail.com"
+    },
+    "email_textos": {
+        "cotacao_assunto": "Cotação Bistecão - {mes}",
+        "cotacao_corpo": "Olá, {nome}!\n\nSegue em anexo a cotação do mês {mes}.\nPor favor, preencha os preços e nos envie de volta.\n\nAtenciosamente,\nSupermercado Bistecão",
+        "pedido_assunto": "Pedido de Compra - Fornecedor {codigo} - {mes}",
+        "pedido_corpo": "Olá, {nome}!\n\nSegue em anexo o pedido de compra referente à cotação do mês {mes}.\n\nPor favor, confirmem o recebimento.\n\nAtenciosamente,\nSupermercado Bistecão"
     }
 }

@@ -121,7 +121,7 @@ def escanear_pdfs_por_fornecedor() -> dict:
 
 
 # ============================================================
-# ENVIO SMTP
+# ENVIO SMTP (Pedidos e Cotação)
 # ============================================================
 
 def _validar_config_email(config: dict) -> tuple:
@@ -141,7 +141,7 @@ def _validar_config_email(config: dict) -> tuple:
 def enviar_email_pedido(destinatario: str, assunto: str, corpo: str,
                         anexos: list, config: dict = None) -> dict:
     """
-    Envia um e-mail com anexos via SMTP do Gmail.
+    Envia um e-mail com anexos (PDFs) via SMTP do Gmail.
     """
     if config is None:
         config = carregar_config()
@@ -153,14 +153,12 @@ def enviar_email_pedido(destinatario: str, assunto: str, corpo: str,
     if not destinatario or "@" not in destinatario:
         return {"ok": False, "erro": f"E-mail inválido: {destinatario}"}
 
-    # Monta a mensagem
     msg = EmailMessage()
     msg["Subject"] = assunto
     msg["From"] = usuario
     msg["To"] = destinatario
     msg.set_content(corpo)
 
-    # Anexa os PDFs
     for item in anexos:
         caminho: Path = item["caminho"]
         if not caminho.exists():
@@ -179,7 +177,69 @@ def enviar_email_pedido(destinatario: str, assunto: str, corpo: str,
             filename=caminho.name,
         )
 
-    # Envia
+    try:
+        contexto = ssl.create_default_context()
+        with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=30) as server:
+            server.ehlo()
+            server.starttls(context=contexto)
+            server.ehlo()
+            server.login(usuario, senha)
+            server.send_message(msg)
+    except smtplib.SMTPAuthenticationError:
+        return {
+            "ok": False,
+            "erro": (
+                "Falha na autenticação do Gmail.\n\n"
+                "Verifique se a 'senha de app' está correta em Configurações → E-mail.\n"
+                "A senha de app é gerada em https://myaccount.google.com/apppasswords"
+            ),
+        }
+    except Exception as e:
+        return {"ok": False, "erro": f"Erro ao enviar: {e}"}
+
+    return {"ok": True, "erro": None}
+
+
+def enviar_email_cotacao(destinatario: str, assunto: str, corpo: str,
+                         anexos: list, config: dict = None) -> dict:
+    """
+    Envia o Excel Cego (cotação) para um fornecedor.
+    anexos = [Path(".../cotacao_cega.xlsx")]
+    """
+    if config is None:
+        config = carregar_config()
+
+    usuario, senha, erro = _validar_config_email(config)
+    if erro:
+        return {"ok": False, "erro": erro}
+
+    if not destinatario or "@" not in destinatario:
+        return {"ok": False, "erro": f"E-mail inválido: {destinatario}"}
+
+    msg = EmailMessage()
+    msg["Subject"] = assunto
+    msg["From"] = usuario
+    msg["To"] = destinatario
+    msg.set_content(corpo)
+
+    for caminho in anexos:
+        caminho = Path(caminho)
+        if not caminho.exists():
+            return {"ok": False, "erro": f"Anexo não encontrado: {caminho.name}"}
+
+        try:
+            with open(caminho, "rb") as f:
+                dados = f.read()
+        except Exception as e:
+            return {"ok": False, "erro": f"Erro ao ler {caminho.name}: {e}"}
+
+        msg.add_attachment(
+            dados,
+            maintype="application",
+            subtype="vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            filename=caminho.name,
+        )
+
     try:
         contexto = ssl.create_default_context()
         with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=30) as server:

@@ -7,12 +7,9 @@ import sys
 from pathlib import Path
 
 
-# Detecta se está rodando como .exe (PyInstaller) ou como script Python
 if getattr(sys, 'frozen', False):
-    # Rodando como .exe — RAIZ é a pasta onde o .exe está
     RAIZ = Path(sys.executable).resolve().parent
 else:
-    # Rodando como script — RAIZ é a pasta do projeto
     RAIZ = Path(__file__).resolve().parent.parent
 
 
@@ -31,7 +28,6 @@ DEFAULTS = {
         "usuario": "",
         "senha_app": "",
     },
-    # COLE A SUA LISTA AQUI:
     "emails_fornecedores": {
         "53": "adaljisopereira@gmail.com",
         "139": "hailtonbispo1@gmail.com",
@@ -51,6 +47,24 @@ DEFAULTS = {
         "75": "gabyshimith@gmail.com",
         "820": "edson.afonseca501@gmail.com",
         "68": "cleber-rodrigues07@hotmail.com",
+    },
+    "email_textos": {
+        "cotacao_assunto": "Cotação Bistecão - {mes}",
+        "cotacao_corpo": (
+            "Olá, {nome}!\n\n"
+            "Segue em anexo a cotação do mês {mes}.\n"
+            "Por favor, preencha os preços e nos envie de volta.\n\n"
+            "Atenciosamente,\n"
+            "Supermercado Bistecão"
+        ),
+        "pedido_assunto": "Pedido de Compra - Fornecedor {codigo} - {mes}",
+        "pedido_corpo": (
+            "Olá, {nome}!\n\n"
+            "Segue em anexo o pedido de compra referente à cotação do mês {mes}.\n\n"
+            "Por favor, confirmem o recebimento.\n\n"
+            "Atenciosamente,\n"
+            "Supermercado Bistecão"
+        ),
     },
 }
 
