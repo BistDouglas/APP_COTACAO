@@ -26,6 +26,7 @@ from core.excel_cotacao import (
     PASTA_TRABALHO,
 )
 from core.sync_qtds import exportar_qtds, importar_qtds
+from ui_ctk.loading import LoadingOverlay
 
 
 ARQUIVO_CEGO = PASTA_TRABALHO / "cotacao_cega.xlsx"
@@ -42,8 +43,18 @@ class TelaCotacao(ctk.CTkFrame):
         self._montar_tabelas()
         self._montar_rodape()
 
-        self.recarregar()
+        self.loading = LoadingOverlay(self)
+        self._carregado = False
+        self.after(40, self._primeira_carga)
 
+
+    def _primeira_carga(self):
+        if not self._carregado:
+            self.recarregar()
+
+    def on_show(self):
+        if not self._carregado:
+            self.recarregar()
     # ============================================================
     # TÍTULO
     # ============================================================
@@ -218,11 +229,17 @@ class TelaCotacao(ctk.CTkFrame):
     # RECARREGAR E ORDENAR
     # ============================================================
     def recarregar(self):
-        ano_mes = self.app._ano_mes_ativo()
-        self.itens_f1 = listar_itens_para_preview(1, ano_mes)
-        self.itens_f2 = listar_itens_para_preview(2, ano_mes)
-        self._popular(1)
-        self._popular(2)
+        self.loading.mostrar("Carregando cotação...")
+        self.update_idletasks()
+        try:
+            ano_mes = self.app._ano_mes_ativo()
+            self.itens_f1 = listar_itens_para_preview(1, ano_mes)
+            self.itens_f2 = listar_itens_para_preview(2, ano_mes)
+            self._popular(1)
+            self._popular(2)
+            self._carregado = True
+        finally:
+            self.loading.esconder()
 
     def _popular(self, filial):
         tree = self.tree_f1 if filial == 1 else self.tree_f2

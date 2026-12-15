@@ -39,7 +39,7 @@ class TelaImportacao(ctk.CTkFrame):
         frame.pack(fill="x", pady=(0, 15))
 
         ctk.CTkLabel(
-            frame, text="📥  Importação",
+            frame, text="Importação",
             font=("Segoe UI", 22, "bold"),
             text_color=COR_TEXTO
         ).pack(anchor="w")

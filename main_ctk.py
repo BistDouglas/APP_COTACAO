@@ -85,13 +85,9 @@ def main():
 
     app = JanelaPrincipalCTK(config)
 
-    # ===== Aplica o ícone em vários momentos =====
-    _aplicar_icone_janela(app)
-    app.after(50,   lambda: _aplicar_icone_janela(app))
-    app.after(200,  lambda: _aplicar_icone_janela(app))
-    app.after(500,  lambda: _aplicar_icone_janela(app))
-    app.after(1000, lambda: _aplicar_icone_janela(app))
-    app.after(2000, lambda: _aplicar_icone_janela(app))
+    # aplica ícone após a janela estar pronta (leve)
+    app.after(80, lambda: _aplicar_icone_janela(app))
+    app.after(800, lambda: _aplicar_icone_janela(app))
 
     app.mainloop()
 

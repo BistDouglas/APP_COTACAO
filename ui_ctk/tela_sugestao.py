@@ -49,8 +49,20 @@ class TelaSugestao(ctk.CTkFrame):
         self._montar_rodape()
 
         self.loading = LoadingOverlay(self)
-        self.recarregar()
+        self._carregado = False
+        # carrega após render para não travar abertura da tela
+        self.after(40, self._primeira_carga)
 
+
+    def _primeira_carga(self):
+        if not self._carregado:
+            self.recarregar()
+
+    def on_show(self):
+        # Só carrega automaticamente na primeira vez.
+        # Depois, o usuário usa o botão Atualizar (evita travar troca de tela).
+        if not self._carregado:
+            self.recarregar()
     # ============================================================
     # CABEÇALHO
     # ============================================================
@@ -403,6 +415,7 @@ class TelaSugestao(ctk.CTkFrame):
 
         self._popular()
         self._atualizar_combos()
+        self._carregado = True
 
     def _popular(self):
         for i in self.tree.get_children():

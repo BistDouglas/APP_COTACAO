@@ -175,6 +175,9 @@ class TelaConfig(ctk.CTkFrame):
     # --------------------------------------------------------
     # TOPO
     # --------------------------------------------------------
+    def on_show(self):
+        pass
+
     def _montar_topo(self):
         topo = ctk.CTkFrame(self.scroll, fg_color="transparent")
         topo.pack(fill="x", padx=PADDING_PADRAO, pady=(PADDING_PADRAO, 12))

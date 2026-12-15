@@ -38,8 +38,17 @@ class TelaFecharCotacao(ctk.CTkFrame):
         self._montar_lista()
 
         self.loading = LoadingOverlay(self)
-        self.recarregar()
+        self._carregado = False
+        self.after(40, self._primeira_carga)
 
+
+    def _primeira_carga(self):
+        if not self._carregado:
+            self.recarregar()
+
+    def on_show(self):
+        if not self._carregado:
+            self.recarregar()
     # ============================================================
     # TÍTULO
     # ============================================================

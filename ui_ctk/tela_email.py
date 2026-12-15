@@ -94,7 +94,7 @@ class TelaEmail(ctk.CTkFrame):
         esq = ctk.CTkFrame(topo, fg_color="transparent")
         esq.pack(side="left", fill="x", expand=True)
 
-        ctk.CTkLabel(esq, text="📬 Caixa de Entrada — Cotações",
+        ctk.CTkLabel(esq, text="Caixa de Entrada - Cotações",
                      font=FONTE_TITULO, text_color=COR_TEXTO,
                      anchor="w").pack(anchor="w")
         ctk.CTkLabel(esq,
@@ -105,17 +105,17 @@ class TelaEmail(ctk.CTkFrame):
         dir_ = ctk.CTkFrame(topo, fg_color="transparent")
         dir_.pack(side="right")
 
-        ctk.CTkButton(dir_, text="📂 Abrir pasta", width=130,
+        ctk.CTkButton(dir_, text="Abrir pasta", width=130,
                       font=FONTE_BOTAO, fg_color="#64748b",
                       hover_color="#475569",
                       command=self._abrir_pasta).pack(side="left", padx=(0, 8))
 
-        ctk.CTkButton(dir_, text="🧹 Limpar cache", width=130,
+        ctk.CTkButton(dir_, text="Limpar cache", width=130,
                       font=FONTE_BOTAO, fg_color="#64748b",
                       hover_color="#475569",
                       command=self._limpar_cache).pack(side="left", padx=(0, 8))
 
-        ctk.CTkButton(dir_, text="🔄 Atualizar", width=120,
+        ctk.CTkButton(dir_, text="Atualizar", width=120,
                       font=FONTE_BOTAO, fg_color=COR_AZUL,
                       hover_color=COR_AZUL_HOVER,
                       command=self._carregar).pack(side="left", padx=(0, 8))

@@ -51,17 +51,17 @@ class TelaEnviarEmail(ctk.CTkFrame):
         topo = ctk.CTkFrame(self, fg_color="transparent")
         topo.pack(fill="x", padx=PADDING_PADRAO, pady=(PADDING_PADRAO, 0))
 
-        ctk.CTkLabel(topo, text="📧 Enviar E-mail", font=FONTE_TITULO, text_color=COR_TEXTO).pack(anchor="w")
+        ctk.CTkLabel(topo, text="Enviar E-mail", font=FONTE_TITULO, text_color=COR_TEXTO).pack(anchor="w")
 
         linha_abas = ctk.CTkFrame(self, fg_color="transparent")
         linha_abas.pack(fill="x", padx=PADDING_PADRAO, pady=(10, 0))
 
-        self.btn_aba_cot = ctk.CTkButton(linha_abas, text="📋 Enviar Cotação", width=150, height=36,
+        self.btn_aba_cot = ctk.CTkButton(linha_abas, text="Enviar Cotação", width=150, height=36,
                                           fg_color=COR_AZUL, hover_color=COR_AZUL_HOVER, font=FONTE_BOTAO,
                                           command=lambda: self._trocar_aba("cotacao"))
         self.btn_aba_cot.pack(side="left", padx=(0, 5))
 
-        self.btn_aba_ped = ctk.CTkButton(linha_abas, text="📦 Enviar Pedidos", width=150, height=36,
+        self.btn_aba_ped = ctk.CTkButton(linha_abas, text="Enviar Pedidos", width=150, height=36,
                                           fg_color="#64748b", hover_color="#475569", font=FONTE_BOTAO,
                                           command=lambda: self._trocar_aba("pedidos"))
         self.btn_aba_ped.pack(side="left")
@@ -115,7 +115,7 @@ class TelaEnviarEmail(ctk.CTkFrame):
         self.entry_arquivo_cot = ctk.CTkEntry(linha_arquivo, height=36, placeholder_text="Nenhum arquivo selecionado...")
         self.entry_arquivo_cot.pack(side="left", fill="x", expand=True, padx=(0, 10))
         
-        ctk.CTkButton(linha_arquivo, text="📂 Procurar...", width=120, height=36,
+        ctk.CTkButton(linha_arquivo, text="Procurar...", width=120, height=36,
                       fg_color="#64748b", hover_color="#475569", font=FONTE_BOTAO,
                       command=self._selecionar_arquivo_cotacao).pack(side="right")
 

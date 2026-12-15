@@ -82,7 +82,7 @@ class TelaPedidos(ctk.CTkFrame):
         frame = ctk.CTkFrame(self, fg_color="transparent")
         frame.pack(fill="x", pady=(0, 12))
 
-        ctk.CTkLabel(frame, text="🛒  Pedidos",
+        ctk.CTkLabel(frame, text="Pedidos",
                      font=("Segoe UI", 22, "bold"),
                      text_color=COR_TEXTO).pack(anchor="w")
         ctk.CTkLabel(frame, text="Gera PDF (pros fornecedores) e Excel (pro seu ERP).",
@@ -130,24 +130,24 @@ class TelaPedidos(ctk.CTkFrame):
         rodape.pack(fill="x", pady=(12, 0))
 
         self.btn_gerar = ctk.CTkButton(
-            rodape, text="📋  Gerar Pedidos",
+            rodape, text="Gerar Pedidos",
             height=44, corner_radius=8,
             fg_color=COR_VERDE, hover_color=COR_VERDE_HOVER,
             font=FONTE_BOTAO, command=self._gerar
         )
         self.btn_gerar.pack(side="left", padx=(0, 10))
 
-        ctk.CTkButton(rodape, text="🔄  Atualizar",
+        ctk.CTkButton(rodape, text="Atualizar",
                        height=44, corner_radius=8,
                        fg_color=COR_AZUL, hover_color=COR_AZUL_HOVER,
                        font=FONTE_BOTAO, command=self.recarregar).pack(side="left", padx=(0, 10))
 
-        ctk.CTkButton(rodape, text="🗑️  Limpar pastas",
+        ctk.CTkButton(rodape, text="Limpar pastas",
                        height=44, corner_radius=8,
                        fg_color=COR_VERMELHO, hover_color=COR_VERMELHO_HOVER,
                        font=FONTE_BOTAO, command=self._limpar_pastas).pack(side="left", padx=(0, 10))
 
-        ctk.CTkButton(rodape, text="📂  Abrir pasta",
+        ctk.CTkButton(rodape, text="Abrir pasta",
                        height=44, corner_radius=8,
                        fg_color="#e2e8f0", hover_color="#cbd5e1",
                        text_color=COR_TEXTO,
